@@ -1,0 +1,238 @@
+/* =========================================================
+   LoginPage.css  —  Dark / Retro-Futuristic Theme
+   ========================================================= */
+
+/* ----------  Theme Variables  ---------- */
+:root {
+  color-scheme: dark;
+
+  --bg-0: #0a0d14;
+  --bg-1: #0e1320;
+  --card: #0d1325cc;
+
+  --text: #e7ecf2;
+  --muted: #9aa3b7;
+  --error: #ff7a7a;
+
+  --accent: #7cf7ff;      /* cyan glow */
+  --accent-2: #9b7cff;    /* purple glow */
+
+  --radius: 16px;
+  --outline: 0 0 0 3px color-mix(in oklab, var(--accent), transparent 80%);
+  --ring: 0 0 10px color-mix(in oklab, var(--accent), white 10%);
+
+  --space: clamp(14px, 2.4vw, 18px);
+  --card-w: min(92vw, 430px);
+}
+
+/* ----------  Base Page Styles  ---------- */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background:
+    radial-gradient(1100px 520px at 80% -10%, #1a2448 0%, transparent 60%),
+    radial-gradient(700px 380px at -10% 90%, #1a2033 0%, transparent 65%),
+    linear-gradient(180deg, var(--bg-0), var(--bg-1));
+}
+
+/* animated scanlines overlay */
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(#0000, #0000 2px, #ffffff08 3px, #0000 4px);
+  mix-blend-mode: soft-light;
+  animation: scan 12s linear infinite;
+}
+@keyframes scan { to { transform: translateY(4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
+
+/* ----------  Layout Wrapper  ---------- */
+.login-shell {
+  position: fixed;   /* take up the whole viewport regardless of parents */
+  inset: 0;          /* top:0 right:0 bottom:0 left:0 */
+  display: grid;     /* simple centering */
+  place-items: center;
+  padding: 1rem;
+}
+
+/* ----------  Login Card  ---------- */
+.login-container {
+  width: var(--card-w);
+  margin: 0;
+  background: var(--card);
+  border-radius: var(--radius);
+  backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in oklab, var(--accent), white 15%);
+  box-shadow:
+    0 10px 28px rgba(0,0,0,.45),
+    inset 0 0 0 1px rgba(255,255,255,.02);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-container::before {
+  content: "";
+  position: absolute; inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(
+      from 180deg at 50% 50%,
+      var(--accent),
+      var(--accent-2),
+      var(--accent)
+  );
+  filter: blur(26px) saturate(1.05);
+  opacity: .07;
+  pointer-events: none;
+}
+
+/* ----------  Header  ---------- */
+.header {
+  padding: 26px var(--space) 6px;
+  text-align: center;
+}
+.title {
+  font-family: Orbitron, Inter, sans-serif;
+  font-size: clamp(22px, 3.6vw, 28px);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+  text-shadow: var(--ring);
+}
+.subtitle {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+/* ----------  Form  ---------- */
+.login-form {
+  padding: 14px var(--space) var(--space);
+  display: grid;
+  gap: 16px;
+}
+.form-group {
+  display: grid;
+  gap: 8px;
+}
+
+label {
+  font-size: .9rem;
+  color: color-mix(in oklab, var(--text), white 5%);
+}
+
+input {
+  appearance: none;
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  background: #0b1120;
+  border: 1px solid #28324a;
+  color: var(--text);
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease, transform .06s ease;
+}
+input::placeholder { color: #8891a7; }
+input:focus {
+  border-color: color-mix(in oklab, var(--accent), white 20%);
+  box-shadow: var(--outline), var(--ring);
+  background: #0c1327;
+}
+input:active { transform: scale(.998); }
+
+/* autofill fix for dark background */
+input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  transition: background-color 9999s ease-in-out 0s;
+}
+input:-webkit-autofill,
+input:-webkit-autofill:focus {
+  box-shadow: 0 0 0 1000px #0c1327 inset !important;
+  border-color: color-mix(in oklab, var(--accent), white 15%);
+}
+
+/* error text */
+.error-text {
+  margin: 2px 0 0 2px;
+  font-size: .9rem;
+  color: var(--error);
+}
+
+/* ----------  Buttons  ---------- */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  transition: transform .06s ease, box-shadow .2s ease, filter .18s ease;
+  background: linear-gradient(
+      180deg,
+      var(--accent),
+      color-mix(in oklab, var(--accent), black 14%)
+  );
+  color: #071219;
+  box-shadow:
+    0 6px 18px rgba(124,247,255,.25),
+    inset 0 -2px 8px rgba(0,0,0,.25);
+}
+button:hover { filter: saturate(1.06) brightness(1.04); }
+button:active { transform: translateY(1px) scale(.995); }
+button:focus-visible { outline: none; box-shadow: var(--outline), var(--ring); }
+
+/* ----------  Success Modal Overlay  ---------- */
+.success-message {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #1a1f2f;
+  color: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 320px;
+  text-align: center;
+  box-shadow:
+    0 0 25px rgba(0,0,0,0.4),
+    0 0 15px rgba(124,247,255,0.35);
+  animation: pop 0.25s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.modal button {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #071219;
+  font-weight: 600;
+  cursor: pointer;
+}
+.modal button:hover { filter: brightness(1.1); }
+
+.login-container h2 {
+  text-align: center;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
